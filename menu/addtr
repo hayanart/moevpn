@@ -61,6 +61,7 @@ clear
 			echo "A client with the specified name was already created, please choose another name."
 			echo ""
 			echo -e "\033[0;34m◇━━━━━━━━━━━━━━━━━◇\033[0m"
+			[[ -t 0 ]] || exit 0
 			read -n 1 -s -r -p "Press any key to back on menu"
 			m-trojan
 		fi
@@ -215,5 +216,6 @@ echo -e "\033[0;33m┌───────────────────�
 echo -e "      MoeVPN       "
 echo -e "\033[0;33m└────────────────────────────────────────┘\033[0m"
 echo ""
+[[ -t 0 ]] || exit 0
 read -n 1 -s -r -p "Press any key to back on menu"
 menu

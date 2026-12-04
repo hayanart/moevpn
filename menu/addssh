@@ -215,5 +215,6 @@ echo -e "\033[0;34m\033[0m"
 echo -e " "
 echo -e "\033[0;32m MOEVPN MULTIPORT ${NC} "
 echo -e ""
+[[ -t 0 ]] || exit 0
 read -n 1 -s -r -p "Press any key to back on menu"
 menu
