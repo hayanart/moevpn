@@ -50,9 +50,9 @@ echo -e " CREATE TROJAN ACCOUNT          "
 echo -e "\033[1;93m◇━━━━━━━━━━━━━━━━━◇\033[0m"
 
 		read -rp "User: " -e user
-		user_EXISTS=$(grep -w $user /etc/xray/config.json | wc -l)
+		user_EXISTS=$(grep -iw "$user" /etc/xray/config.json | wc -l)
 
-		if [[ ${user_EXISTS} == '1' ]]; then
+		if [[ ${user_EXISTS} -gt 0 ]]; then
 clear
     echo -e "\033[1;93m◇━━━━━━━━━━━━━━━━━◇\033[0m"
     echo -e " CREATE TROJAN ACCOUNT          "
@@ -61,7 +61,7 @@ clear
 			echo "A client with the specified name was already created, please choose another name."
 			echo ""
 			echo -e "\033[0;34m◇━━━━━━━━━━━━━━━━━◇\033[0m"
-			[[ -t 0 ]] || exit 0
+			[[ -t 0 ]] || exit 1
 			read -n 1 -s -r -p "Press any key to back on menu"
 			m-trojan
 		fi
